@@ -92,7 +92,7 @@ http {
 
     upstream components.helium.computer {
         zone components 1m;
-        resolver 127.0.0.11;
+        resolver 127.0.0.11 ipv6=off;
         server components.helium.computer:443 resolve;
     }
 
@@ -111,6 +111,7 @@ http {
         add_header Alt-Svc clear always;
 
         proxy_ssl_verify on;
+        proxy_ssl_verify_depth 4;
         proxy_ssl_server_name on;
         proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
 

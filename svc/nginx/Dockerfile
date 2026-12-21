@@ -1,6 +1,7 @@
 FROM nginx:1.31-alpine3.24-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc
 
-RUN apk add --no-cache inotify-tools curl
+RUN apk add --no-cache ca-certificates inotify-tools curl \
+    && update-ca-certificates
 
 COPY nginx.conf.j2 *.sh /
 
